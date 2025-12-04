@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — INVEN</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="inv.jpeg" class="brand-logo">
+                <span class="brand-title">INVEN</span>
+            </a>
+
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item mx-2"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item mx-2"><a class="nav-link active" href="register.html">Register</a></li>
+                    <li class="nav-item mx-2"><a class="nav-link" href="login.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="login-wrapper d-flex justify-content-center align-items-center">
+
+        <div class="login-box p-4 shadow-lg rounded">
+            <h2 class="text-center mb-4 brand-title">Create Account</h2>
+
+            <form id="registerForm">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Full Name</label>
+                    <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Phone</label>
+                    <input type="tel" class="form-control" id="phone" placeholder="Enter phone number" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="Create password" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm password" required>
+                </div>
+
+                <div id="errorMessage" class="alert alert-danger d-none" role="alert"></div>
+                <div id="successMessage" class="alert alert-success d-none" role="alert"></div>
+
+                <button type="submit" class="btn btn-dark w-100 mt-3">Register</button>
+
+                <p class="text-center mt-3 small">
+                    Already have an account? <a href="login.html" class="text-primary">Login here</a>
+                </p>
+            </form>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const registerForm = document.getElementById('registerForm');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Clear previous messages
+            errorMessage.classList.add('d-none');
+            successMessage.classList.add('d-none');
+
+            // Validation
+            if (!fullName) {
+                errorMessage.textContent = 'Please enter your full name.';
+                errorMessage.classList.remove('d-none');
+                return;
+            }
+
+            if (!email.includes('@')) {
+                errorMessage.textContent = 'Please enter a valid email address.';
+                errorMessage.classList.remove('d-none');
+                return;
+            }
+
+            if (phone.length < 10) {
+                errorMessage.textContent = 'Please enter a valid phone number.';
+                errorMessage.classList.remove('d-none');
+                return;
+            }
+
+            if (password.length < 6) {
+                errorMessage.textContent = 'Password must be at least 6 characters long.';
+                errorMessage.classList.remove('d-none');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                errorMessage.textContent = 'Passwords do not match.';
+                errorMessage.classList.remove('d-none');
+                return;
+            }
+
+            // Store user data
+            localStorage.setItem('customerLoggedIn', 'true');
+            localStorage.setItem('userRole', 'customer');
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('customerName', fullName);
+            localStorage.setItem('customerPhone', phone);
+
+            // Show success message
+            successMessage.textContent = 'Registration successful! Redirecting to login...';
+            successMessage.classList.remove('d-none');
+
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+        });
+    </script>
+</body>
+
+</html>

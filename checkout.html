@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout — INVEN</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="product.html">
+                <img src="inv.jpeg" class="brand-logo">
+                <span class="brand-title">INVEN</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="row g-4">
+
+            <!-- LEFT SUMMARY -->
+            <div class="col-lg-6">
+                <div class="card p-4 shadow-sm">
+                    <h4 class="mb-3">Order Summary</h4>
+
+                    <div class="d-flex gap-3 align-items-center border rounded p-3 mb-3">
+                        <img id="productImage" src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=400&h=400&fit=crop"
+                            style="width:100px; height:100px; object-fit:cover;">
+                        <div>
+                            <h6 class="mb-1" id="productName">Copper Wire</h6>
+                            <p class="small text-muted mb-1"><span id="productCode">Code: CBL-001</span> • Qty: 1</p>
+                            <strong id="productPrice">NPR 320.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between"><small>Subtotal</small> <strong id="subtotal">NPR 320.00</strong></div>
+                    <div class="d-flex justify-content-between"><small>Shipping</small> <strong>NPR 50.00</strong></div>
+                    <div class="d-flex justify-content-between mb-2"><small>Tax</small> <strong>NPR 0.00</strong></div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5>Total</h5>
+                        <h4 class="text-primary" id="total">NPR 370.00</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT FORM -->
+            <div class="col-lg-6">
+                <div class="card p-4 shadow-sm">
+                    <h4 class="mb-3">Shipping Details</h4>
+
+                    <form action="order-success.html" class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">Full name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            <textarea class="form-control" rows="2" required></textarea>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Postal Code</label>
+                            <input type="text" class="form-control">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Payment Method</label>
+                            <select class="form-select">
+                                <option>Cash on Delivery</option>
+                                <option>Mobile Banking</option>
+                                <option>Bank Transfer</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg" id="placeOrderBtn">Place Order — NPR 370.00</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Get URL parameters
+        const params = new URLSearchParams(window.location.search);
+        const productName = params.get('product') || 'Copper Wire';
+        const productImage = params.get('image') || 'https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=400&h=400&fit=crop';
+        const productPrice = parseInt(params.get('price')) || 320;
+        const productCode = params.get('code') || 'CBL-001';
+
+        // Update page with product details
+        document.getElementById('productName').textContent = productName;
+        document.getElementById('productImage').src = productImage;
+        document.getElementById('productCode').textContent = 'Code: ' + productCode;
+        document.getElementById('productPrice').textContent = 'NPR ' + productPrice.toLocaleString();
+        document.getElementById('subtotal').textContent = 'NPR ' + productPrice.toLocaleString();
+        
+        const total = productPrice + 50;
+        document.getElementById('total').textContent = 'NPR ' + total.toLocaleString();
+        document.getElementById('placeOrderBtn').textContent = 'Place Order — NPR ' + total.toLocaleString();
+    </script>
+
+    <footer class="footer">
+        <p>© 2025 INVEN — HTML & CSS Prototype</p>
+    </footer>
+
+</body>
+</html>

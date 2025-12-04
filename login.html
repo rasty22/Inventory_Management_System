@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Inventory System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .info-box {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #007bff;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .info-box strong {
+            color: #007bff;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .success-message {
+            color: #28a745;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="inv.jpeg" class="brand-logo">
+                <span class="brand-title">INVEN</span>
+            </a>
+
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item mx-2"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item mx-2"><a class="nav-link" href="register.html">Register</a></li>
+                    <li class="nav-item mx-2"><a class="nav-link active" href="login.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- LOGIN CONTAINER -->
+    <div class="login-wrapper d-flex justify-content-center align-items-center">
+
+        <div class="login-box p-4 shadow-lg rounded">
+            <h2 class="text-center mb-4">Login</h2>
+
+            <div class="info-box">
+                <p><strong>Admin Demo:</strong> admin@inven.com / admin123</p>
+                <p><strong>Customer:</strong> Use any other email</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="Enter password" required>
+                </div>
+
+                <div id="errorMessage" class="error-message"></div>
+                <div id="successMessage" class="success-message"></div>
+
+                <button type="submit" class="btn btn-dark w-100 mt-3">Login</button>
+
+                <p class="text-center mt-3">
+                    Don't have an account? <a href="register.html" class="text-primary">Register here</a>
+                </p>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        // Tab switching
+        function showLoginForm() {
+            document.getElementById('loginSection').classList.remove('d-none');
+            document.getElementById('registerSection').classList.add('d-none');
+            document.getElementById('loginTab').classList.remove('btn-outline-dark');
+            document.getElementById('loginTab').classList.add('btn-dark');
+            document.getElementById('registerTab').classList.remove('btn-dark');
+            document.getElementById('registerTab').classList.add('btn-outline-dark');
+        }
+
+        function showRegisterForm() {
+            document.getElementById('loginSection').classList.add('d-none');
+            document.getElementById('registerSection').classList.remove('d-none');
+            document.getElementById('loginTab').classList.remove('btn-dark');
+            document.getElementById('loginTab').classList.add('btn-outline-dark');
+            document.getElementById('registerTab').classList.remove('btn-outline-dark');
+            document.getElementById('registerTab').classList.add('btn-dark');
+        }
+
+        // Login form handling
+        const loginForm = document.getElementById('loginForm');
+        const loginErrorMessage = document.getElementById('loginErrorMessage');
+        const loginSuccessMessage = document.getElementById('loginSuccessMessage');
+
+        // Admin credentials
+        const ADMIN_EMAIL = 'admin@inven.com';
+        const ADMIN_PASSWORD = 'admin123';
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            // Clear previous messages
+            loginErrorMessage.style.display = 'none';
+            loginSuccessMessage.style.display = 'none';
+
+            // Validate email format
+            if (!email.includes('@')) {
+                loginErrorMessage.textContent = 'Please enter a valid email address.';
+                loginErrorMessage.style.display = 'block';
+                return;
+            }
+
+            // Check if admin credentials
+            if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+                // Admin login
+                localStorage.setItem('adminLoggedIn', 'true');
+                localStorage.setItem('userRole', 'admin');
+                localStorage.setItem('userEmail', email);
+
+                loginSuccessMessage.textContent = 'Admin login successful! Redirecting...';
+                loginSuccessMessage.style.display = 'block';
+
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 1500);
+            } else if (password) {
+                // Customer login (any other email with password)
+                localStorage.setItem('customerLoggedIn', 'true');
+                localStorage.setItem('userRole', 'customer');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('customerName', email.split('@')[0]);
+
+                loginSuccessMessage.textContent = 'Customer login successful! Redirecting...';
+                loginSuccessMessage.style.display = 'block';
+
+                setTimeout(() => {
+                    window.location.href = 'product.html';
+                }, 1500);
+            } else {
+                loginErrorMessage.textContent = 'Please enter a password.';
+                loginErrorMessage.style.display = 'block';
+            }
+        });
+
+        // Registration form handling
+        const registerForm = document.getElementById('registerForm');
+        const registerErrorMessage = document.getElementById('registerErrorMessage');
+        const registerSuccessMessage = document.getElementById('registerSuccessMessage');
+
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Clear previous messages
+            registerErrorMessage.style.display = 'none';
+            registerSuccessMessage.style.display = 'none';
+
+            // Validation
+            if (!fullName) {
+                registerErrorMessage.textContent = 'Please enter your full name.';
+                registerErrorMessage.style.display = 'block';
+                return;
+            }
+
+            if (!email.includes('@')) {
+                registerErrorMessage.textContent = 'Please enter a valid email address.';
+                registerErrorMessage.style.display = 'block';
+                return;
+            }
+
+            if (phone.length < 10) {
+                registerErrorMessage.textContent = 'Please enter a valid phone number.';
+                registerErrorMessage.style.display = 'block';
+                return;
+            }
+
+            if (password.length < 6) {
+                registerErrorMessage.textContent = 'Password must be at least 6 characters long.';
+                registerErrorMessage.style.display = 'block';
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                registerErrorMessage.textContent = 'Passwords do not match.';
+                registerErrorMessage.style.display = 'block';
+                return;
+            }
+
+            // Store user data
+            localStorage.setItem('customerLoggedIn', 'true');
+            localStorage.setItem('userRole', 'customer');
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('customerName', fullName);
+            localStorage.setItem('customerPhone', phone);
+
+            // Show success message
+            registerSuccessMessage.textContent = 'Registration successful! Redirecting to products...';
+            registerSuccessMessage.style.display = 'block';
+
+            setTimeout(() => {
+                window.location.href = 'product.html';
+            }, 2000);
+        });
+    </script>
+
+</body>
+
+</html>

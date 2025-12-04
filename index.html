@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVEN — Inventory Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="inv.jpeg" class="brand-logo">
+                <span class="brand-title">INVEN</span>
+            </a>
+
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item mx-2"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item mx-2"><a class="nav-link" href="product.html">Products</a></li>
+                    <li class="nav-item mx-2"><a class="nav-link" href="login.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section py-5 text-white text-center" style="background: linear-gradient(135deg, #1f4e79 0%, #2c7fb8 100%); min-height: 500px; display: flex; align-items: center; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.15;">
+            <img src="images/LEDStripe.jpeg" style="width: 200px; height: 200px; object-fit: cover; filter: grayscale(80%) blur(2px); position: absolute; top: 10%; left: 5%; transform: rotate(-15deg);">
+            <img src="images/DCmotor.jpeg" style="width: 180px; height: 180px; object-fit: cover; filter: grayscale(80%) blur(2px); position: absolute; bottom: 15%; right: 8%; transform: rotate(20deg);">
+            <img src="images/powersupply.jpeg" style="width: 160px; height: 160px; object-fit: cover; filter: grayscale(80%) blur(2px); position: absolute; top: 30%; right: 12%; transform: rotate(-10deg);">
+        </div>
+        <div class="container" style="position: relative; z-index: 2;">
+            <h1 class="display-4 fw-bold mb-3">INVEN</h1>
+            <p class="lead mb-4">Manage your inventory easily</p>
+            <p class="mb-5">Store, organize, and sell your products</p>
+            <div class="btn-group gap-3">
+                <a href="login.html" class="btn btn-light btn-lg">Login</a>
+                <a href="product.html" class="btn btn-outline-light btn-lg">Explore Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">How It Works</h2>
+            <div class="row g-4">
+                <!-- Feature 1 -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">📦 Browse</h5>
+                            <p class="card-text">Look through our products</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Feature 2 -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">🏷️ Select</h5>
+                            <p class="card-text">Pick what you want</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Feature 3 -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">💳 Order</h5>
+                            <p class="card-text">Complete your purchase</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS PREVIEW SECTION -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Start Shopping</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card shadow-sm overflow-hidden">
+                        <img src="images/LEDStripe.jpeg" class="card-img-top" style="height: 200px; object-fit: cover; filter: brightness(95%) saturate(110%);">
+                        <div class="card-body">
+                            <h5 class="card-title">⚡ Electronics & Components</h5>
+                            <p class="card-text">Wide range of quality electronic components and accessories</p>
+                            <a href="product.html" class="btn btn-primary">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card shadow-sm overflow-hidden">
+                        <img src="images/DCmotor.jpeg" class="card-img-top" style="height: 200px; object-fit: cover; filter: brightness(95%) saturate(110%);">
+                        <div class="card-body">
+                            <h5 class="card-title">🔧 Professional Tools</h5>
+                            <p class="card-text">Quality tools and equipment for all your needs</p>
+                            <a href="product.html" class="btn btn-primary">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="py-5" style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); color: white;">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <h3 class="display-6 fw-bold">500+</h3>
+                    <p class="lead">Products Available</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h3 class="display-6 fw-bold">5000+</h3>
+                    <p class="lead">Happy Customers</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h3 class="display-6 fw-bold">24/7</h3>
+                    <p class="lead">Customer Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS SECTION -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Featured Products</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm hover-card" style="cursor: pointer; transition: transform 0.3s;">
+                        <img src="images/LEDStripe.jpeg" class="card-img-top" style="height: 250px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">LED Strip</h5>
+                            <p class="card-text">Professional LED strips for various applications</p>
+                            <p class="fw-bold text-primary">NPR 1,200</p>
+                            <a href="product.html" class="btn btn-sm btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm hover-card" style="cursor: pointer; transition: transform 0.3s;">
+                        <img src="images/DCmotor.jpeg" class="card-img-top" style="height: 250px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">DC Motor</h5>
+                            <p class="card-text">Reliable DC motors for robotics and automation</p>
+                            <p class="fw-bold text-primary">NPR 2,500</p>
+                            <a href="product.html" class="btn btn-sm btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm hover-card" style="cursor: pointer; transition: transform 0.3s;">
+                        <img src="images/powersupply.jpeg" class="card-img-top" style="height: 250px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Power Supply</h5>
+                            <p class="card-text">High-quality power supplies for all devices</p>
+                            <p class="fw-bold text-primary">NPR 3,800</p>
+                            <a href="product.html" class="btn btn-sm btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">What Customers Say</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <p class="card-text">⭐⭐⭐⭐⭐</p>
+                            <p class="card-text">"Great quality products and fast delivery. Highly recommend!"</p>
+                            <p class="fw-bold">- Ahmed Khan</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <p class="card-text">⭐⭐⭐⭐⭐</p>
+                            <p class="card-text">"Best prices in the market. Customer service is excellent."</p>
+                            <p class="fw-bold">- Fatima Ali</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <p class="card-text">⭐⭐⭐⭐⭐</p>
+                            <p class="card-text">"Reliable supplier. I order regularly and always satisfied."</p>
+                            <p class="fw-bold">- Hassan Raza</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 INVEN — Professional Inventory Management System. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

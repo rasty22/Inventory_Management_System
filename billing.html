@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVEN — Billing</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="product.html">
+                <img src="inv.jpeg" class="brand-logo">
+                <span class="brand-title">INVEN</span>
+            </a>
+
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item mx-2"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item mx-2"><a class="nav-link" href="product.html">Products</a></li>
+                    <li class="nav-item mx-2"><a class="nav-link" href="categories.html">Categories</a></li>
+                    <li class="nav-item mx-2"><a class="nav-link active" href="billing.html">Billing</a></li>
+
+                    <li class="nav-item dropdown mx-2">
+                        <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
+                            <img src="images/user.png" class="user-icon">
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="logoutUser(); return false;">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- BILLING -->
+    <div class="container mt-5">
+        <h3 class="fw-bold mb-4">Your Orders & Billing</h3>
+
+        <div class="card p-4 shadow-sm mb-4">
+            <h5 class="card-title">Recent Orders</h5>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Product</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#ORD001</td>
+                        <td>Copper Wire</td>
+                        <td>NPR 320.00</td>
+                        <td>Nov 27, 2025</td>
+                        <td><span class="badge bg-success">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>#ORD002</td>
+                        <td>Connector Plug Set</td>
+                        <td>NPR 450.00</td>
+                        <td>Nov 25, 2025</td>
+                        <td><span class="badge bg-success">Completed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card p-4 shadow-sm">
+                    <h5 class="card-title">Total Spent</h5>
+                    <h3 class="text-primary">NPR 770.00</h3>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-4 shadow-sm">
+                    <h5 class="card-title">Total Orders</h5>
+                    <h3 class="text-primary">2</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function logoutUser() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+
+</html>

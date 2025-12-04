@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVEN — Admin Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-sidebar {
+            background: #212121;
+            color: white;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        
+        .admin-sidebar .nav-link {
+            color: white;
+            margin: 10px 0;
+            padding: 12px 20px;
+            border-radius: 8px;
+        }
+        
+        .admin-sidebar .nav-link:hover {
+            background: #333;
+        }
+        
+        .admin-sidebar .nav-link.active {
+            background: #007bff;
+        }
+        
+        .admin-content {
+            padding: 30px;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+        
+        .section-hidden {
+            display: none;
+        }
+        
+        .table-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="inv.jpeg" class="brand-logo">
+                <span class="brand-title">INVEN Admin</span>
+            </a>
+
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown mx-2">
+                        <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
+                            <img src="images/user.png" class="user-icon">
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="logoutAdmin(); return false;">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- SIDEBAR -->
+            <div class="col-md-2 admin-sidebar">
+                <h5 class="mb-4 fw-bold">Menu</h5>
+                <nav class="nav flex-column">
+                    <a class="nav-link active" href="#" onclick="showSection('dashboard')">Dashboard</a>
+                    <a class="nav-link" href="#" onclick="showSection('products')">Manage Products</a>
+                    <a class="nav-link" href="#" onclick="showSection('stock')">Update Stock</a>
+                    <a class="nav-link" href="#" onclick="showSection('orders')">View Orders</a>
+                    <a class="nav-link" href="#" onclick="showSection('addproduct')">Add New Product</a>
+                </nav>
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="col-md-10 admin-content">
+
+                <!-- DASHBOARD SECTION -->
+                <section id="dashboard">
+                    <h2 class="mb-4 fw-bold">Dashboard</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="stat-card text-center">
+                                <p class="text-muted">Total Products</p>
+                                <div class="stat-number">7</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card text-center">
+                                <p class="text-muted">In Stock</p>
+                                <div class="stat-number">6</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card text-center">
+                                <p class="text-muted">Out of Stock</p>
+                                <div class="stat-number">1</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card text-center">
+                                <p class="text-muted">Total Orders</p>
+                                <div class="stat-number">2</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="stat-card">
+                                <h5 class="fw-bold mb-3">Total Stock Value</h5>
+                                <p class="text-muted">Estimated total value of all products in stock</p>
+                                <h3 class="text-primary">NPR 98,970</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stat-card">
+                                <h5 class="fw-bold mb-3">Recent Activity</h5>
+                                <p class="text-muted"><small>Last order: Nov 27, 2025</small></p>
+                                <p class="text-muted"><small>Last stock update: Today</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MANAGE PRODUCTS SECTION -->
+                <section id="products" class="section-hidden">
+                    <h2 class="mb-4 fw-bold">Manage Products</h2>
+                    
+                    <div class="table-section">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Code</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Copper Wire</td>
+                                    <td>CBL-001</td>
+                                    <td>NPR 320</td>
+                                    <td><span class="badge bg-success">45</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Edit</button>
+                                        <button class="btn btn-sm btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Connector Cable</td>
+                                    <td>CON-001</td>
+                                    <td>NPR 400</td>
+                                    <td><span class="badge bg-warning">8</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Edit</button>
+                                        <button class="btn btn-sm btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>LED Strip</td>
+                                    <td>LED-001</td>
+                                    <td>NPR 1,200</td>
+                                    <td><span class="badge bg-success">32</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Edit</button>
+                                        <button class="btn btn-sm btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>DC Motor</td>
+                                    <td>MOT-001</td>
+                                    <td>NPR 800</td>
+                                    <td><span class="badge bg-danger">0</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Edit</button>
+                                        <button class="btn btn-sm btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Arduino Uno</td>
+                                    <td>ARD-001</td>
+                                    <td>NPR 2,500</td>
+                                    <td><span class="badge bg-success">18</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Edit</button>
+                                        <button class="btn btn-sm btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Jumper Wire Set</td>
+                                    <td>JMP-001</td>
+                                    <td>NPR 350</td>
+                                    <td><span class="badge bg-success">60</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Edit</button>
+                                        <button class="btn btn-sm btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Power Supply</td>
+                                    <td>PWR-001</td>
+                                    <td>NPR 1,500</td>
+                                    <td><span class="badge bg-warning">5</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Edit</button>
+                                        <button class="btn btn-sm btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- UPDATE STOCK SECTION -->
+                <section id="stock" class="section-hidden">
+                    <h2 class="mb-4 fw-bold">Update Stock</h2>
+                    
+                    <div class="form-section">
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Select Product</label>
+                                <select class="form-select" required>
+                                    <option selected>Choose a product...</option>
+                                    <option>Copper Wire</option>
+                                    <option>Connector Cable</option>
+                                    <option>LED Strip</option>
+                                    <option>DC Motor</option>
+                                    <option>Arduino Uno</option>
+                                    <option>Jumper Wire Set</option>
+                                    <option>Power Supply</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Current Stock</label>
+                                <input type="number" class="form-control" value="45" disabled>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Add/Reduce Quantity</label>
+                                <input type="number" class="form-control" placeholder="Enter quantity (positive or negative)" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Reason</label>
+                                <textarea class="form-control" rows="3" placeholder="Add stock reason (purchase, return, adjustment, etc)"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-lg w-100">Update Stock</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- VIEW ORDERS SECTION -->
+                <section id="orders" class="section-hidden">
+                    <h2 class="mb-4 fw-bold">Orders Management</h2>
+                    
+                    <div class="table-section">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer Name</th>
+                                    <th>Product</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ORD001</td>
+                                    <td>John Smith</td>
+                                    <td>Copper Wire</td>
+                                    <td>NPR 320</td>
+                                    <td>Nov 27, 2025</td>
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-info">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD002</td>
+                                    <td>Sarah Khan</td>
+                                    <td>Connector Plug Set</td>
+                                    <td>NPR 450</td>
+                                    <td>Nov 25, 2025</td>
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-info">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ADD NEW PRODUCT SECTION -->
+                <section id="addproduct" class="section-hidden">
+                    <h2 class="mb-4 fw-bold">Add New Product</h2>
+                    
+                    <div class="form-section">
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Product Name</label>
+                                <input type="text" class="form-control" placeholder="Enter product name" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Product Code</label>
+                                <input type="text" class="form-control" placeholder="Example: LED-002" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Price (NPR)</label>
+                                <input type="number" class="form-control" placeholder="Enter price" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Initial Stock</label>
+                                <input type="number" class="form-control" placeholder="Enter quantity" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Description</label>
+                                <textarea class="form-control" rows="4" placeholder="Enter product description" required></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Product Image URL</label>
+                                <input type="url" class="form-control" placeholder="Enter image URL" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-success btn-lg w-100">Add Product</button>
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 INVEN — Admin Dashboard. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check if user is logged in
+        window.addEventListener('load', function() {
+            const isLoggedIn = localStorage.getItem('adminLoggedIn');
+            if (!isLoggedIn) {
+                window.location.href = 'admin-login.html';
+            }
+        });
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('section-hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('section-hidden');
+            
+            // Update active nav link
+            document.querySelectorAll('.admin-sidebar .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        function logoutAdmin() {
+            localStorage.removeItem('adminLoggedIn');
+            localStorage.removeItem('adminEmail');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+
+</html>
